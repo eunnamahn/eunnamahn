@@ -76,8 +76,8 @@
 `CLIP 유사도 평가 기준`
 
 **생의학 논문 초록 문장 분류: BERT vs. SciBERT** | 2019 | Penn State 딥러닝 수업, 2인 팀(동일 기여)
+- 문제: 논문 초록의 문장마다 배경, 목적, 방법, 결과, 결론 중 무엇인지 자동으로 분류하는 과제(PubMed 20k)
 - BiLSTM-CRF의 Word2Vec 임베딩을 SciBERT로 교체해 어휘 수 **약 1/175**인 임베딩으로 정확도 유지(92.35% → 92.43%)
-- [수업 보고서 (미출판, PDF)](https://eunnamahn.github.io/assets/papers/IST597_course_report_2019.pdf): 학술지·학회에 낸 논문이 아닌 수업 기말 보고서
 
 `TensorFlow`
 
