@@ -46,7 +46,7 @@
 - 문서 전처리와 청킹 **48개 조합** 실험 코드와 규칙 기반 공고 추천 API(FastAPI) 작성
 - K-means로 대표 문서를 골라 골든셋 50건 제작 → **5유형 95문항**으로 확장, 유형별 채점 스크립트 구현
 - 검색과 답변 설정 **708개 조합**을 95문항 개발셋으로 3단계 비교, 최종 설정 **MRR 0.977**, Hit@4 1.0, 거절 19/19 (선택과 평가에 같은 셋 사용)
-- OpenAI 대신 KURE-v1 + EXAONE 3.5(GCP VM의 Ollama) 로컬 스택: 평균 응답 **3.6초**, 외부 API 호출 비용 0원
+- OpenAI 대신 직접 띄운 오픈 모델(KURE-v1, EXAONE 3.5, GCP VM의 Ollama): 평균 응답 **3.6초**, 외부 LLM API 비용 0원
 - Hit@k가 0.3에서 멈춘 원인이 모델이 아닌 **골든셋의 정답 파일명 오류**임을 찾아 수정(수정 후 1.0), Ollama 컨텍스트 4K → 8K로 근거 잘림 해결, 지연만 6.75배 늘린 리랭커 제거
 - 내가 쓴 코드: 골든셋과 전처리 실험([`experiments/`](https://github.com/eunnamahn/bidmate-rfp-rag/tree/main/experiments)), 공고 추천 API([`src/recommender.py`](https://github.com/eunnamahn/bidmate-rfp-rag/blob/main/src/recommender.py))
 
