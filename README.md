@@ -52,12 +52,14 @@
 
 `FastAPI` `Docker Compose` `AWS EC2` `Vercel` `FCM` `pytest`
 
-**[RFP 체크리스트 에이전트](https://github.com/eunnamahn/rfp-checklist-agent)** | 2026.11– | 개인 프로젝트, 진행 중
-- 입찰메이트의 RFP와 직접 만든 골든셋을 재사용해 혼자 만든 후속 작업: RFP를 넣으면 에이전트가 도구를 골라 근거를 찾고, 원문 인용과 쪽 번호가 붙은 입찰 체크리스트를 만듦
-- 인용문이 실제로 그 쪽에 있는지 코드로 검증한 항목만 남김
-- 검색 단계만 LLM 없이 측정: 정답 문구가 상위 4개 조각에 든 비율 0.74(38문항, 95% 구간 0.58–0.87). 실제 LLM으로 돌린 결과는 아직 없음
+**[RFP 체크리스트 에이전트](https://github.com/eunnamahn/rfp-checklist-agent): 원문 인용이 붙은 입찰 체크리스트 생성** | 2026.11–12 | 개인 프로젝트 | [데모](https://eunnamahn.github.io/demos/rfp-checklist-agent/) | [▶ 시연 영상](https://eunnamahn.github.io/demos/rfp-checklist-agent/demo.mp4)
+- 문제: RFP에서 입찰 준비 항목을 찾아 원문 인용과 쪽 번호가 붙은 체크리스트로 만드는 에이전트. 입찰메이트의 RFP와 골든셋을 재사용해 혼자 설계, 구현, 평가
+- 평가 설계: 에이전트 없이 LLM을 한 번 부르는 비교 기준을 두고, 문서 단위 부트스트랩으로 신뢰구간 계산. 인용이 그 쪽 원문에 없으면 검증기가 거름
+- 원인 분석: 문서 19개 중 6개가 항목 0개로 끝난 원인이 도구 없이 글로만 답하다 단계를 다 쓴 것임을 찾아, 도구 호출을 강제해 0개로
+- 개선: 검색 설정 54개를 실험계획법으로 비교, 순차 설계로 전체의 22%인 12회만 돌려 좋은 설정을 찾음
+- 결과: 사실 회수율 **0.43 → 0.57**, 차이의 95% 구간 +0.04 ~ +0.27. 같은 문서로 고치며 쟀으므로 처음 보는 문서에서는 차이가 줄 수 있음
 
-`Tool calling` `BM25` `FastAPI` `pytest` `GitHub Actions`
+`Anthropic tool calling` `BM25` `FastAPI` `pytest` `GitHub Actions`
 
 **[PillScope](https://github.com/eunnamahn/OralMedicineImageDetection): 경구약제 이미지 객체 탐지** | 2026.04–05 | 팀장, PM, 모델 실험 (5인)
 - 비슷한 56종, 학습 이미지 186장, 클래스 불균형 51배 → 비슷한 사진을 같은 split으로 묶어 **데이터 누수 방지**
