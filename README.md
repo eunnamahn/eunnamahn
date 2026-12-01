@@ -52,7 +52,7 @@
 
 `FastAPI` `Docker Compose` `AWS EC2` `Vercel` `FCM` `pytest`
 
-**[RFP 체크리스트 에이전트](https://github.com/eunnamahn/rfp-checklist-agent): 원문 인용이 붙은 입찰 체크리스트 생성** | 2026.11–12 | 개인 프로젝트 | [데모](https://eunnamahn.github.io/demos/rfp-checklist-agent/) | [▶ 시연 영상](https://eunnamahn.github.io/demos/rfp-checklist-agent/demo.mp4)
+**[RFP 체크리스트 에이전트](https://github.com/eunnamahn/rfp-checklist-agent): 원문 인용이 붙은 입찰 체크리스트 생성** | 2026.11–12 | 개인 프로젝트 | [데모](https://eunnamahn.github.io/demos/rfp-checklist-agent/) | [▶ 시연 영상](https://youtu.be/RhIaS2hnC14)
 - 문제: RFP에서 입찰 준비 항목을 찾아 원문 인용과 쪽 번호가 붙은 체크리스트로 만드는 에이전트. 입찰메이트의 RFP와 골든셋을 재사용해 혼자 설계, 구현, 평가
 - 평가 설계: 에이전트 없이 LLM을 한 번 부르는 비교 기준을 두고, 문서 단위 부트스트랩으로 신뢰구간 계산. 인용이 그 쪽 원문에 없으면 검증기가 거름
 - 원인 분석: 문서 19개 중 6개가 항목 0개로 끝난 원인이 도구 없이 글로만 답하다 단계를 다 쓴 것임을 찾아, 도구 호출을 강제해 0개로
