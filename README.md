@@ -1,6 +1,6 @@
 <h2 align="center">안녕하세요, AI 엔지니어 안은남입니다 👋</h2>
 <p align="center">
-  <b>LLM과 RAG의 성능 문제를 측정하고 원인을 찾아 고치는 AI 엔지니어</b><br/>
+  <b>수학 모델링 연구 경험으로 RAG를 만들고, 평가 코드로 답의 품질을 끝까지 끌어올리는 AI 엔지니어</b><br/>
   수학적 모델링 연구 역량으로 골든셋, 채점기, 거절 측정을 설계합니다.
 </p>
 
@@ -38,16 +38,17 @@
 - 챗봇 거절 프로브에서 부당 거절 1/28, **과소거절 6/6(100%)** 발견, 원인을 검증기가 아닌 앞단 검색으로 추적 (측정 당시 생성기는 스텁)
 - 지인 52명 설문: 행동 명확성 **3.2 → 8.3점**(10점 만점, Wilcoxon p<0.001), "5분 안에 집을 나서겠다" 13% → 60%
 - 고용노동부장관상(장려상, **326팀 중 공동 3위**), ACK 2026 제1저자
+- **개인 후속(2026.12, [savers-chatbot](https://github.com/eunnamahn/savers-chatbot))**: 대회 뒤 혼자 LLM 생성과 원문 인용 검증, BGE-M3와 BM25 하이브리드 검색을 구현해 FastAPI 서비스로 완성, 같은 거절 프로브로 과소거절 **6/6 → 0/6**, 부당 거절 2/28, 인용 충실도 39/39 (팀 프로브 34건 기준, 최종 숫자는 따로 떼어 둔 시험용 74건으로 측정 예정)
 - 내가 쓴 코드: 평가 코드([`apps/ai-engine/eval`](https://github.com/eunnamahn/savers-project/tree/main/apps/ai-engine/eval)), FCM 실발송 [#214](https://github.com/team-savers/savers-project/pull/214), [#215](https://github.com/team-savers/savers-project/pull/215), Vercel, AWS EC2 배포
 
 `FastAPI` `Docker Compose` `AWS EC2` `Vercel` `FCM` `pytest`
 
 **[입찰메이트](https://github.com/eunnamahn/bidmate-rfp-rag): 공공 RFP 문서 RAG 질의응답과 요약** | 2026.06–07 | 평가 담당 (5인) | [▶ 시연 영상](https://youtu.be/vdpqzdG4k2I)
-- 문서 전처리와 청킹 **48개 조합** 실험 코드와 규칙 기반 공고 추천 API(FastAPI) 작성
-- K-means로 대표 문서를 골라 골든셋 50건 제작 → **5유형 95문항**으로 확장, 유형별 채점 스크립트 구현
+- 문서 전처리와 청킹 **48개 조합**을 비교해 HWP 96건을 모두 빈 문서로 읽던 파서를 빼고 100건 모두 읽는 조합 선정, 규칙 기반 공고 추천 API(FastAPI) 작성
+- K-means로 대표 문서를 골라 골든셋 50건 제작 → 단답, 숫자, 계약조건, 요약, 거절 **5가지 유형 95문항**으로 확장, 유형별 채점 스크립트 구현
 - 검색과 답변 설정 **708개 조합**을 95문항 개발셋으로 3단계 비교, 최종 설정 **MRR 0.977**, Hit@4 1.0, 거절 19/19 (선택과 평가에 같은 셋 사용)
 - OpenAI 대신 직접 띄운 오픈 모델(KURE-v1, EXAONE 3.5, GCP VM의 Ollama): 평균 응답 **3.6초**, 외부 LLM API 비용 0원
-- Hit@k가 0.3에서 멈춘 원인이 모델이 아닌 **골든셋의 정답 파일명 오류**임을 찾아 수정(수정 후 1.0), Ollama 컨텍스트 4K → 8K로 근거 잘림 해결, 지연만 6.75배 늘린 리랭커 제거
+- Hit@k가 0.3에서 멈춘 원인을 추적해 모델이 아닌 **골든셋의 정답 파일명 오류**를 찾아 수정(수정 후 1.0), Ollama 컨텍스트 4K → 8K로 근거 잘림 해결, 지연만 6.75배 늘린 리랭커 제거
 - 내가 쓴 코드: 골든셋과 전처리 실험([`experiments/`](https://github.com/eunnamahn/bidmate-rfp-rag/tree/main/experiments)), 공고 추천 API([`src/recommender.py`](https://github.com/eunnamahn/bidmate-rfp-rag/blob/main/src/recommender.py))
 
 `LangChain` `FAISS` `KURE-v1` `EXAONE 3.5` `Ollama` `RAGAS` `FastAPI`
@@ -55,9 +56,9 @@
 **[RFP 입찰 체크리스트 에이전트](https://github.com/eunnamahn/rfp-checklist-agent): 원문 인용이 붙은 체크리스트 생성** | 2026.11–12 | 개인 프로젝트 | [데모](https://eunnamahn.github.io/demos/rfp-checklist-agent/) | [▶ 시연 영상](https://youtu.be/RhIaS2hnC14)
 - 혼자 설계, 구현, 평가: PDF와 HWP 로더, 문서 안 BM25 검색, 도구 4개 중 하나를 골라 부르는 tool calling 루프, 인용문이 원문에 없으면 거절 이유를 돌려주는 검증기, FastAPI 웹 API
 - 입찰메이트의 RFP와 골든셋을 재사용, 에이전트 없이 LLM을 한 번 부르는 비교 기준과 문서 단위 부트스트랩으로 비교
-- 문서 19개 중 6개가 항목 0개로 끝난 원인이 도구 없이 글로만 답하다 단계를 다 쓴 것임을 찾아, 매 단계 도구 호출을 강제해 해결
-- 검색 설정 54개를 실험계획법으로 비교, 순차 설계로 전체의 22%인 12회만 돌려 좋은 설정을 찾음
-- 사실 회수율 **0.43 → 0.57**(비교 기준 대비, 차이의 95% 구간 +0.04 ~ +0.27), 원문에 없는 인용은 검증기가 모두 거름
+- 문서 19개 중 6개가 항목 0개로 끝난 원인(도구 없이 글로만 답하다 단계를 다 쓰는 문제)을 찾아, 매 단계 도구 호출을 강제해 해결
+- 검색 설정 54개를 실험계획법으로 비교, 순차 설계로 전체의 22%인 12회만 돌려 좋은 설정 선정
+- 사실 회수율 **0.43 → 0.57**(비교 기준 대비, 차이의 95% 구간 +0.04 ~ +0.27), 원문에 없는 인용은 검증기에서 모두 차단
 
 `Anthropic tool calling` `BM25` `FastAPI` `pytest`
 
@@ -70,7 +71,8 @@
 `YOLOv11` `RT-DETRv2` `RF-DETR` `COCO`
 
 **[AI 광고 스튜디오](https://github.com/eunnamahn/ad-creative-studio): 소상공인용 광고 이미지와 문구 생성** | 2026.08 | 팀장, PM, 평가 기준 설계 (5인) | [▶ 시연 영상](https://youtu.be/dgjC8w8YQi8) | [생성 쇼츠 예시](https://youtu.be/k3lqPzKlClQ)
-- **제품 보존율을 1순위 지표**로 정의, 마스크 영역 CLIP 유사도 0.85 이상과 육안 재검수로 대표 조합 **4/4** 통과(대규모 평가는 미실시)
+- 소형가전 소상공인이 제품 사진 1장으로 **톤 4종 × 시간대 6개** 광고 이미지와 문구를 받는 서비스
+- 생성 과정에서 제품이 바뀌면 광고로 쓸 수 없어 **제품 보존율을 1순위 지표**로 정의, 마스크 영역 CLIP 유사도 0.85 이상과 육안 재검수로 대표 조합 **4/4** 제품 보존 기준 통과(대규모 평가는 미실시)
 - 4주 스프린트 운영, 최종 보고서 총괄
 - 팀 성과: LCM-LoRA로 배경 생성 17.47초 → 1.72초, 자동화 테스트 486건 통과
 - 내가 쓴 문서: 평가 기준 [`eval/eval_criteria.md`](https://github.com/eunnamahn/ad-creative-studio/blob/main/eval/eval_criteria.md)
@@ -127,7 +129,7 @@
 
 ### 🏅 수상과 활동
 - 고용노동부장관상(장려상), 제8회 K-디지털 트레이닝 해커톤 (326팀 중 공동 3위), 2026.09
-- EME 올해의 대학원 조교상, 펜실베이니아 주립대 (학과 조교 약 60명 중 1명), 2017
+- EME 올해의 대학원 조교상, 펜실베이니아 주립대 (학과 조교 약 60명 중 1명 선정), 2017
 - 대학원 학생회 공동회장, College of Earth and Mineral Sciences, 펜실베이니아 주립대, 2019–2024
 - 대학생 논문 공모전 3회 입상 (GS에너지 3위, 한국광해관리공단과 한국환경산업기술원 2위), 2013–2014
 - 국가 이공계 장학금, 4학기 전액, 2013–2014
