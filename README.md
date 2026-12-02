@@ -52,6 +52,15 @@
 
 `LangChain` `FAISS` `KURE-v1` `EXAONE 3.5` `Ollama` `RAGAS` `FastAPI`
 
+**[RFP 입찰 체크리스트 에이전트](https://github.com/eunnamahn/rfp-checklist-agent): 원문 인용이 붙은 체크리스트 생성** | 2026.11–12 | 개인 프로젝트 | [데모](https://eunnamahn.github.io/demos/rfp-checklist-agent/) | [▶ 시연 영상](https://youtu.be/RhIaS2hnC14)
+- 혼자 설계, 구현, 평가: PDF와 HWP 로더, 문서 안 BM25 검색, 도구 4개 중 하나를 골라 부르는 tool calling 루프, 인용문이 원문에 없으면 거절 이유를 돌려주는 검증기, FastAPI 웹 API
+- 입찰메이트의 RFP와 골든셋을 재사용, 에이전트 없이 LLM을 한 번 부르는 비교 기준과 문서 단위 부트스트랩으로 비교
+- 문서 19개 중 6개가 항목 0개로 끝난 원인이 도구 없이 글로만 답하다 단계를 다 쓴 것임을 찾아, 매 단계 도구 호출을 강제해 해결
+- 검색 설정 54개를 실험계획법으로 비교, 순차 설계로 전체의 22%인 12회만 돌려 좋은 설정을 찾음
+- 사실 회수율 **0.43 → 0.57**(비교 기준 대비, 차이의 95% 구간 +0.04 ~ +0.27), 원문에 없는 인용은 검증기가 모두 거름
+
+`Anthropic tool calling` `BM25` `FastAPI` `pytest`
+
 **[PillScope](https://github.com/eunnamahn/OralMedicineImageDetection): 경구약제 이미지 객체 탐지** | 2026.04–05 | 팀장, PM, 모델 실험 (5인)
 - 비슷한 56종, 학습 이미지 186장, 클래스 불균형 51배 → 비슷한 사진을 같은 split으로 묶어 **데이터 누수 방지**
 - Crop & Paste 증강으로 **186 → 1,026장**, mAP@0.5 0.886 → 0.964, 탐지 못 하던 희귀 클래스까지 탐지
